@@ -1,6 +1,6 @@
 {
-  "name": "PaKuReading",
-  "short_name": "PaKuReading",
+  "name": "MaZuZoReading",
+  "short_name": "MaZuZoReading",
   "description": "An e-book reader that unlocks one chapter at a time on a schedule you choose.",
   "start_url": "./index.html",
   "display": "standalone",

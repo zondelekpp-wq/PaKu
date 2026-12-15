@@ -1,4 +1,4 @@
-const CACHE_NAME = 'drip-reader-pwa-v40';
+const CACHE_NAME = 'drip-reader-pwa-v41';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -26,7 +26,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      // usuwamy tylko własne stare pamięci – inne aplikacje rodziny PaKu mają ten sam adres
+      // usuwamy tylko własne stare pamięci – inne aplikacje rodziny MaZuZo mają ten sam adres
       Promise.all(keys.filter((k) => k.startsWith('drip-reader-pwa-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
@@ -114,9 +114,9 @@ async function dailyReminder() {
   const [h, m] = String(cfg.time).split(':').map(Number);
   const mins = now.getHours() * 60 + now.getMinutes(), due = (h || 0) * 60 + (m || 0);
   if (mins < due || mins > due + 12 * 60) return;
-  const bodies = (cfg.bodies && cfg.bodies.length) ? cfg.bodies : ['📖 PaKuReading czeka na Ciebie!'];
+  const bodies = (cfg.bodies && cfg.bodies.length) ? cfg.bodies : ['📖 MaZuZoReading czeka na Ciebie!'];
   const day = Math.floor(now.getTime() / 86400000);
-  await self.registration.showNotification(cfg.title || 'PaKuReading', {
+  await self.registration.showNotification(cfg.title || 'MaZuZoReading', {
     body: bodies[day % bodies.length], icon: './icon-192.png', badge: './icon-192.png', tag: 'paku-daily', data: { url: './' }
   });
   cfg.lastDate = today;
