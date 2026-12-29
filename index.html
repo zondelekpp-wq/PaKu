@@ -405,6 +405,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     .rw-num { font-size: 24px; font-weight: 800; line-height: 1.1; }
     .rw-dist { text-align: right; display: flex; flex-direction: column; font-size: 14px; }
     .rw-dist span { font-size: 11px; color: var(--muted); }
+    .rw-book { text-align: center; font-size: 13px; line-height: 1.4; margin: 10px 0 0; }
+    .rw-book a { display: inline-block; padding: 8px 4px; color: var(--muted); }
     .rw-note { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 12px; }
     .rw-bar { height: 5px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
     #rwFill { height: 100%; width: 100%; background: var(--accent); transform-origin: left; }
@@ -482,6 +484,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <div class="rw-foot">
         <div id="rwBar" class="rw-bar hidden"><div id="rwFill"></div></div>
         <button class="btn" id="rwSkip" onclick="closeRewards()"></button>
+        <p id="rwBook" class="rw-book hidden"></p>
       </div>
     </div>
   </div>
@@ -3730,7 +3733,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       renderReader();
       renderLibrary();
       window.scrollTo(0, 0);
-      const rewardFn = () => showRewards({ title: reached >= 0 ? t('rwReached', { n: bodyName(reached) }) : t('rwFinished', { t: recTitle(rec) }) });
+      const rewardFn = () => showRewards({ book: true, title: reached >= 0 ? t('rwReached', { n: bodyName(reached) }) : t('rwFinished', { t: recTitle(rec) }) });
       if (!early && state.praise.on) showPraise({ kind: 'finish', w: words, done: total, n: total, after: rewardFn });
       else rewardFn();
     }
@@ -3873,6 +3876,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
     let rewardsTimer = null;
 
+    // Książka: tylko na ekranie po ukończeniu całej książki, pod przyciskiem
+    const BOOK_LINK = {
+      url: 'https://www.amazon.com/dp/B0HX1699NV',
+      en: 'Hard to get back to books? Read “One Chapter at a Time”. Free with Kindle Unlimited.',
+      pl: 'Trudno wrócić do czytania? Książka „One Chapter at a Time” (po angielsku), w Kindle Unlimited.'
+    };
+    function bookLinkHtml() {
+      const own = BOOK_LINK[state.lang];
+      return `<a href="${BOOK_LINK.url}" target="_blank" rel="noopener noreferrer"${own ? '' : ' lang="en"'}>${escapeHtml(own || BOOK_LINK.en)}</a>`;
+    }
+
     function showRewards(opts) {
       opts = opts || {};
       const box = document.getElementById('rewards');
@@ -3884,6 +3898,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       document.getElementById('rwTitle').textContent = (opts.title ? '' : BODIES[target].ic + ' ') + (opts.title || t('rwTitle'));
       document.getElementById('rwCards').innerHTML = journeyHtml(j) + ['week', 'month', 'year'].map(k => rewardCard(k, target)).join('') + milestonesHtml(j);
       document.getElementById('rwNote').textContent = empty ? t('rwEmpty') : t('rwScale', { bw: fmtNum(BOOK_WORDS), bk: fmtNum(BOOK_WORDS * WORD_M / 1000) });
+      const bk = document.getElementById('rwBook');
+      bk.innerHTML = opts.book ? bookLinkHtml() : '';
+      bk.classList.toggle('hidden', !opts.book);
       const auto = !!opts.auto;
       document.getElementById('rwBar').classList.toggle('hidden', !auto);
       document.getElementById('rwSkip').textContent = auto ? t('rwSkip') : t('rwClose');
