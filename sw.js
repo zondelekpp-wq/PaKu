@@ -1,4 +1,4 @@
-const CACHE_NAME = 'drip-reader-pwa-v43';
+const CACHE_NAME = 'drip-reader-pwa-v44';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
